@@ -1,8 +1,5 @@
-create view vcrime
-            (data_crime, nome_crime, arma_usada, sexo_criminoso, raca_criminoso, tipo_criminoso, faixa_etaria_criminoso,
-             estado, cidade, latitude, longitude)
-as
-SELECT make_date(f.ano, f.mes, f.dia)             AS data_crime,
+create view vcrime as
+SELECT (f.ano || '-' || f.mes || '-' || f.dia)::DATE AS data_crime,
        c.nome_abreviado AS nome_crime,
        a.nome_abreviado AS arma_usada,
        p.genero                                   AS sexo_criminoso,
@@ -13,8 +10,8 @@ SELECT make_date(f.ano, f.mes, f.dia)             AS data_crime,
        l.cidade                                   AS cidade,
        l.latitude                                 AS latitude,
        l.longitude                                AS longitude
-FROM defaultdb.public.fcrime AS f
-         JOIN defaultdb.public.dcrime AS c ON f.id_crime = c.id
-         JOIN defaultdb.public.darma AS a ON f.id_arma = a.id
-         JOIN defaultdb.public.dpessoa AS p ON (f.id_pessoa = p.id) AND (f.id_faixa_etaria = p.id_faixa_etaria)
-         JOIN defaultdb.public.dlocalidade AS l ON f.id_localidade = l.id;
+FROM fcrime AS f
+         JOIN dcrime AS c ON f.id_crime = c.id
+         JOIN darma AS a ON f.id_arma = a.id
+         JOIN dpessoa AS p ON (f.id_pessoa = p.id) AND (f.id_faixa_etaria = p.id_faixa_etaria)
+         JOIN dlocalidade AS l ON f.id_localidade = l.id;
